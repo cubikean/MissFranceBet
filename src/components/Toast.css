@@ -63,6 +63,9 @@
 .toast-region--top {
   inset: calc(env(safe-area-inset-top, 0px) + var(--space-3)) var(--space-4) auto;
   z-index: 30;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .toast--action {
@@ -80,6 +83,21 @@
   background: var(--color-echarpe);
   color: var(--color-on-dark);
   font-weight: 700;
+}
+
+/* Croix de fermeture d'une annonce : zone tactile de 44 px, glyphe discret. */
+.toast__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  margin-left: calc(-1 * var(--space-2));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-muted);
 }
 
 .toast__button:disabled {

@@ -26,6 +26,7 @@ src/
   components/ConfirmDialog.tsx  fenêtre de confirmation partagée (<dialog> natif ; requirePhrase pour la double confirmation)
   components/ErrorBoundary.tsx  filet global (main.tsx) : « Oups, quelque chose a planté » + Recharger ; reloadOnce()
   components/UpdateToast.tsx    « Nouvelle version disponible » + « Mettre à jour » (monté dans App.tsx)
+  components/AnnouncementToast.tsx  annonce ponctuelle (id, texte, date de fin dans le fichier) ; fermée = retenue dans localStorage
   components/resultsDraft.ts    brouillon de saisie des résultats dans sessionStorage (clé party + étape)
   pages/index.tsx          pages provisoires (une par route) à remplacer
   lib/                     couche données (contrat), import depuis '../lib'

@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import { AppShell } from './components/AppShell'
 import { RequireAuth, RequireSuperAdmin, RequireProfile } from './components/guards'
 import { ScrollToTop } from './components/ScrollToTop'
+import { AnnouncementToast } from './components/AnnouncementToast'
 import { UpdateToast } from './components/UpdateToast'
 import {
   AdminPage,
@@ -38,7 +39,10 @@ export function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
-      <UpdateToast />
+      <div className="toast-region toast-region--top" role="status" aria-live="polite">
+        <UpdateToast />
+        <AnnouncementToast />
+      </div>
     </BrowserRouter>
   )
 }
