@@ -75,6 +75,12 @@ for i, (region, name, age, h, origin, job, passions, ig) in enumerate(ROWS):
         "instagram": ig,
         "photo": f"/candidates/{EDITION}/{slug}.webp",
         "photoFull": f"/candidates/{EDITION}/{slug}-full.webp",
+        # Carrousel de la fiche : la photo en pied, puis les photos ajoutées par
+        # scrape_miss_france.py (<id>-gala-<n>.webp), conservées si on relance ce script.
+        "gallery": [f"/candidates/{EDITION}/{slug}-full.webp"] + [
+            f"/candidates/{EDITION}/{f}" for f in sorted(os.listdir(out_img))
+            if re.fullmatch(rf"{re.escape(slug)}-gala-\d+\.webp", f)
+        ],
     })
 assert not files, f"unmatched photos: {files.keys()}"
 with open(os.path.join(out_json, "candidates.json"), "w", encoding="utf-8") as fh:

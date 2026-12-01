@@ -166,7 +166,7 @@ Règles de collaboration :
 
 C'est la **seule tâche annuelle**. Le porteur la fait lui-même en amont ; à défaut, quelqu'un qui sait lancer un script et déployer (le README guide pas à pas) :
 1. Récupérer la liste des candidates (une Sheet à jour) et leurs photos (zip).
-2. Générer `src/data/editions/<année>/candidates.json` et `public/candidates/<année>/*.webp` avec `scripts/prep_data.py` (à adapter : liste des candidates, année, nommage des photos).
+2. Générer `src/data/editions/<année>/candidates.json` et `public/candidates/<année>/*.webp` avec `scripts/prep_data.py` (à adapter : liste des candidates, année, nommage des photos). Pour des photos en plus dans le carrousel de la fiche, adapter et lancer `scripts/scrape_miss_france.py` (URL du diaporama, alias de régions), qui remplit le champ `gallery`.
 3. Écrire `src/data/editions/<année>/edition.json` (`editionId`, `title`, `showAt` avec fuseau).
 4. `npm run build && npx firebase deploy`. La nouvelle édition devient l'édition en cours : chacun peut créer sa party.
 5. Les parties passées restent intactes : les trophées s'accumulent sur les profils.

@@ -30,6 +30,8 @@ export interface Candidate {
   instagram: string
   photo: string
   photoFull: string
+  /** Photos de la fiche (carrousel) : la photo en pied, puis les autres. */
+  gallery: string[]
 }
 
 /** Format du fichier src/data/editions/<e>/candidates.json */

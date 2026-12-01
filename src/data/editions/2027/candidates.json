@@ -13,7 +13,12 @@
       "passions": null,
       "instagram": "chiarablazevic.off",
       "photo": "/candidates/2027/alsace.webp",
-      "photoFull": "/candidates/2027/alsace-full.webp"
+      "photoFull": "/candidates/2027/alsace-full.webp",
+      "gallery": [
+        "/candidates/2027/alsace-full.webp",
+        "/candidates/2027/alsace-gala-1.webp",
+        "/candidates/2027/alsace-gala-2.webp"
+      ]
     },
     {
       "id": "aquitaine",
@@ -27,7 +32,12 @@
       "passions": null,
       "instagram": "solene.videau",
       "photo": "/candidates/2027/aquitaine.webp",
-      "photoFull": "/candidates/2027/aquitaine-full.webp"
+      "photoFull": "/candidates/2027/aquitaine-full.webp",
+      "gallery": [
+        "/candidates/2027/aquitaine-full.webp",
+        "/candidates/2027/aquitaine-gala-1.webp",
+        "/candidates/2027/aquitaine-gala-2.webp"
+      ]
     },
     {
       "id": "auvergne",
@@ -41,7 +51,12 @@
       "passions": null,
       "instagram": "linaberthelier",
       "photo": "/candidates/2027/auvergne.webp",
-      "photoFull": "/candidates/2027/auvergne-full.webp"
+      "photoFull": "/candidates/2027/auvergne-full.webp",
+      "gallery": [
+        "/candidates/2027/auvergne-full.webp",
+        "/candidates/2027/auvergne-gala-1.webp",
+        "/candidates/2027/auvergne-gala-2.webp"
+      ]
     },
     {
       "id": "bourgogne",
@@ -55,7 +70,12 @@
       "passions": "Danse ; santé mentale",
       "instagram": "ilonaperrot.off",
       "photo": "/candidates/2027/bourgogne.webp",
-      "photoFull": "/candidates/2027/bourgogne-full.webp"
+      "photoFull": "/candidates/2027/bourgogne-full.webp",
+      "gallery": [
+        "/candidates/2027/bourgogne-full.webp",
+        "/candidates/2027/bourgogne-gala-1.webp",
+        "/candidates/2027/bourgogne-gala-2.webp"
+      ]
     },
     {
       "id": "bretagne",
@@ -69,7 +89,12 @@
       "passions": "Protection de l'enfance",
       "instagram": "margot.ferrebernard",
       "photo": "/candidates/2027/bretagne.webp",
-      "photoFull": "/candidates/2027/bretagne-full.webp"
+      "photoFull": "/candidates/2027/bretagne-full.webp",
+      "gallery": [
+        "/candidates/2027/bretagne-full.webp",
+        "/candidates/2027/bretagne-gala-1.webp",
+        "/candidates/2027/bretagne-gala-2.webp"
+      ]
     },
     {
       "id": "centre-val-de-loire",
@@ -83,7 +108,12 @@
       "passions": "Voyages",
       "instagram": "justinebourrelier.off",
       "photo": "/candidates/2027/centre-val-de-loire.webp",
-      "photoFull": "/candidates/2027/centre-val-de-loire-full.webp"
+      "photoFull": "/candidates/2027/centre-val-de-loire-full.webp",
+      "gallery": [
+        "/candidates/2027/centre-val-de-loire-full.webp",
+        "/candidates/2027/centre-val-de-loire-gala-1.webp",
+        "/candidates/2027/centre-val-de-loire-gala-2.webp"
+      ]
     },
     {
       "id": "champagne-ardenne",
@@ -97,7 +127,12 @@
       "passions": null,
       "instagram": "celineleducoff",
       "photo": "/candidates/2027/champagne-ardenne.webp",
-      "photoFull": "/candidates/2027/champagne-ardenne-full.webp"
+      "photoFull": "/candidates/2027/champagne-ardenne-full.webp",
+      "gallery": [
+        "/candidates/2027/champagne-ardenne-full.webp",
+        "/candidates/2027/champagne-ardenne-gala-1.webp",
+        "/candidates/2027/champagne-ardenne-gala-2.webp"
+      ]
     },
     {
       "id": "corse",
@@ -111,7 +146,12 @@
       "passions": "Voyages, volley, piano ; mannequinat",
       "instagram": "satinenomary",
       "photo": "/candidates/2027/corse.webp",
-      "photoFull": "/candidates/2027/corse-full.webp"
+      "photoFull": "/candidates/2027/corse-full.webp",
+      "gallery": [
+        "/candidates/2027/corse-full.webp",
+        "/candidates/2027/corse-gala-1.webp",
+        "/candidates/2027/corse-gala-2.webp"
+      ]
     },
     {
       "id": "cote-d-azur",
@@ -125,7 +165,12 @@
       "passions": "Volley, voyages, bateau ; cause animale, lutte contre le cancer",
       "instagram": "may_haoues",
       "photo": "/candidates/2027/cote-d-azur.webp",
-      "photoFull": "/candidates/2027/cote-d-azur-full.webp"
+      "photoFull": "/candidates/2027/cote-d-azur-full.webp",
+      "gallery": [
+        "/candidates/2027/cote-d-azur-full.webp",
+        "/candidates/2027/cote-d-azur-gala-1.webp",
+        "/candidates/2027/cote-d-azur-gala-2.webp"
+      ]
     },
     {
       "id": "franche-comte",
@@ -139,7 +184,12 @@
       "passions": "Course, vélo, sauveteuse en mer ; rallye solidaire avec des enfants malades",
       "instagram": "emmaninot.off",
       "photo": "/candidates/2027/franche-comte.webp",
-      "photoFull": "/candidates/2027/franche-comte-full.webp"
+      "photoFull": "/candidates/2027/franche-comte-full.webp",
+      "gallery": [
+        "/candidates/2027/franche-comte-full.webp",
+        "/candidates/2027/franche-comte-gala-1.webp",
+        "/candidates/2027/franche-comte-gala-2.webp"
+      ]
     },
     {
       "id": "guadeloupe",
@@ -153,7 +203,12 @@
       "passions": "Mode, plongée ; violences faites aux femmes",
       "instagram": "_juliadesiree_",
       "photo": "/candidates/2027/guadeloupe.webp",
-      "photoFull": "/candidates/2027/guadeloupe-full.webp"
+      "photoFull": "/candidates/2027/guadeloupe-full.webp",
+      "gallery": [
+        "/candidates/2027/guadeloupe-full.webp",
+        "/candidates/2027/guadeloupe-gala-1.webp",
+        "/candidates/2027/guadeloupe-gala-2.webp"
+      ]
     },
     {
       "id": "guyane",
@@ -167,7 +222,12 @@
       "passions": "Sensibilisation aux troubles DYS",
       "instagram": "sandrajustineoff",
       "photo": "/candidates/2027/guyane.webp",
-      "photoFull": "/candidates/2027/guyane-full.webp"
+      "photoFull": "/candidates/2027/guyane-full.webp",
+      "gallery": [
+        "/candidates/2027/guyane-full.webp",
+        "/candidates/2027/guyane-gala-1.webp",
+        "/candidates/2027/guyane-gala-2.webp"
+      ]
     },
     {
       "id": "ile-de-france",
@@ -181,7 +241,12 @@
       "passions": "Tennis",
       "instagram": "camillaalash",
       "photo": "/candidates/2027/ile-de-france.webp",
-      "photoFull": "/candidates/2027/ile-de-france-full.webp"
+      "photoFull": "/candidates/2027/ile-de-france-full.webp",
+      "gallery": [
+        "/candidates/2027/ile-de-france-full.webp",
+        "/candidates/2027/ile-de-france-gala-1.webp",
+        "/candidates/2027/ile-de-france-gala-2.webp"
+      ]
     },
     {
       "id": "languedoc",
@@ -195,7 +260,12 @@
       "passions": "Natation, snorkeling, voyages, sport ; parle occitan",
       "instagram": "candice.gauch",
       "photo": "/candidates/2027/languedoc.webp",
-      "photoFull": "/candidates/2027/languedoc-full.webp"
+      "photoFull": "/candidates/2027/languedoc-full.webp",
+      "gallery": [
+        "/candidates/2027/languedoc-full.webp",
+        "/candidates/2027/languedoc-gala-1.webp",
+        "/candidates/2027/languedoc-gala-2.webp"
+      ]
     },
     {
       "id": "limousin",
@@ -209,7 +279,12 @@
       "passions": null,
       "instagram": "elise_.escuriol",
       "photo": "/candidates/2027/limousin.webp",
-      "photoFull": "/candidates/2027/limousin-full.webp"
+      "photoFull": "/candidates/2027/limousin-full.webp",
+      "gallery": [
+        "/candidates/2027/limousin-full.webp",
+        "/candidates/2027/limousin-gala-1.webp",
+        "/candidates/2027/limousin-gala-2.webp"
+      ]
     },
     {
       "id": "lorraine",
@@ -223,7 +298,12 @@
       "passions": "Équitation, voyages",
       "instagram": "leanefromentoff",
       "photo": "/candidates/2027/lorraine.webp",
-      "photoFull": "/candidates/2027/lorraine-full.webp"
+      "photoFull": "/candidates/2027/lorraine-full.webp",
+      "gallery": [
+        "/candidates/2027/lorraine-full.webp",
+        "/candidates/2027/lorraine-gala-1.webp",
+        "/candidates/2027/lorraine-gala-2.webp"
+      ]
     },
     {
       "id": "martinique",
@@ -237,7 +317,12 @@
       "passions": "Culture et identité martiniquaises",
       "instagram": "maureenalycialm_off",
       "photo": "/candidates/2027/martinique.webp",
-      "photoFull": "/candidates/2027/martinique-full.webp"
+      "photoFull": "/candidates/2027/martinique-full.webp",
+      "gallery": [
+        "/candidates/2027/martinique-full.webp",
+        "/candidates/2027/martinique-gala-1.webp",
+        "/candidates/2027/martinique-gala-2.webp"
+      ]
     },
     {
       "id": "mayotte",
@@ -251,7 +336,12 @@
       "passions": "Basket ; violences faites aux femmes ; culture mahoraise",
       "instagram": "emma.saidissouf",
       "photo": "/candidates/2027/mayotte.webp",
-      "photoFull": "/candidates/2027/mayotte-full.webp"
+      "photoFull": "/candidates/2027/mayotte-full.webp",
+      "gallery": [
+        "/candidates/2027/mayotte-full.webp",
+        "/candidates/2027/mayotte-gala-1.webp",
+        "/candidates/2027/mayotte-gala-2.webp"
+      ]
     },
     {
       "id": "midi-pyrenees",
@@ -265,7 +355,12 @@
       "passions": "Ancienne rugbywoman ; lutte contre les stéréotypes de genre",
       "instagram": "carlarachailoff",
       "photo": "/candidates/2027/midi-pyrenees.webp",
-      "photoFull": "/candidates/2027/midi-pyrenees-full.webp"
+      "photoFull": "/candidates/2027/midi-pyrenees-full.webp",
+      "gallery": [
+        "/candidates/2027/midi-pyrenees-full.webp",
+        "/candidates/2027/midi-pyrenees-gala-1.webp",
+        "/candidates/2027/midi-pyrenees-gala-2.webp"
+      ]
     },
     {
       "id": "nord-pas-de-calais",
@@ -279,7 +374,12 @@
       "passions": "Équitation ; bénévolat auprès de personnes isolées et handicapées",
       "instagram": "shanamendesoff",
       "photo": "/candidates/2027/nord-pas-de-calais.webp",
-      "photoFull": "/candidates/2027/nord-pas-de-calais-full.webp"
+      "photoFull": "/candidates/2027/nord-pas-de-calais-full.webp",
+      "gallery": [
+        "/candidates/2027/nord-pas-de-calais-full.webp",
+        "/candidates/2027/nord-pas-de-calais-gala-1.webp",
+        "/candidates/2027/nord-pas-de-calais-gala-2.webp"
+      ]
     },
     {
       "id": "normandie",
@@ -293,7 +393,12 @@
       "passions": "Équitation, photo, mannequinat ; inclusion des personnes handicapées",
       "instagram": "paulinegourlez",
       "photo": "/candidates/2027/normandie.webp",
-      "photoFull": "/candidates/2027/normandie-full.webp"
+      "photoFull": "/candidates/2027/normandie-full.webp",
+      "gallery": [
+        "/candidates/2027/normandie-full.webp",
+        "/candidates/2027/normandie-gala-1.webp",
+        "/candidates/2027/normandie-gala-2.webp"
+      ]
     },
     {
       "id": "nouvelle-caledonie",
@@ -307,7 +412,12 @@
       "passions": "Diversité et promotion du territoire",
       "instagram": "lana_prost_",
       "photo": "/candidates/2027/nouvelle-caledonie.webp",
-      "photoFull": "/candidates/2027/nouvelle-caledonie-full.webp"
+      "photoFull": "/candidates/2027/nouvelle-caledonie-full.webp",
+      "gallery": [
+        "/candidates/2027/nouvelle-caledonie-full.webp",
+        "/candidates/2027/nouvelle-caledonie-gala-1.webp",
+        "/candidates/2027/nouvelle-caledonie-gala-2.webp"
+      ]
     },
     {
       "id": "pays-de-la-loire",
@@ -321,7 +431,12 @@
       "passions": null,
       "instagram": "maellehamonoff",
       "photo": "/candidates/2027/pays-de-la-loire.webp",
-      "photoFull": "/candidates/2027/pays-de-la-loire-full.webp"
+      "photoFull": "/candidates/2027/pays-de-la-loire-full.webp",
+      "gallery": [
+        "/candidates/2027/pays-de-la-loire-full.webp",
+        "/candidates/2027/pays-de-la-loire-gala-1.webp",
+        "/candidates/2027/pays-de-la-loire-gala-2.webp"
+      ]
     },
     {
       "id": "picardie",
@@ -335,7 +450,12 @@
       "passions": "Équitation",
       "instagram": "marievillezoff",
       "photo": "/candidates/2027/picardie.webp",
-      "photoFull": "/candidates/2027/picardie-full.webp"
+      "photoFull": "/candidates/2027/picardie-full.webp",
+      "gallery": [
+        "/candidates/2027/picardie-full.webp",
+        "/candidates/2027/picardie-gala-1.webp",
+        "/candidates/2027/picardie-gala-2.webp"
+      ]
     },
     {
       "id": "poitou-charentes",
@@ -349,7 +469,12 @@
       "passions": null,
       "instagram": "mandygoudal",
       "photo": "/candidates/2027/poitou-charentes.webp",
-      "photoFull": "/candidates/2027/poitou-charentes-full.webp"
+      "photoFull": "/candidates/2027/poitou-charentes-full.webp",
+      "gallery": [
+        "/candidates/2027/poitou-charentes-full.webp",
+        "/candidates/2027/poitou-charentes-gala-1.webp",
+        "/candidates/2027/poitou-charentes-gala-2.webp"
+      ]
     },
     {
       "id": "provence",
@@ -363,7 +488,12 @@
       "passions": "Santé des femmes ; sensibilisation au handicap",
       "instagram": "ophelievitalbo",
       "photo": "/candidates/2027/provence.webp",
-      "photoFull": "/candidates/2027/provence-full.webp"
+      "photoFull": "/candidates/2027/provence-full.webp",
+      "gallery": [
+        "/candidates/2027/provence-full.webp",
+        "/candidates/2027/provence-gala-1.webp",
+        "/candidates/2027/provence-gala-2.webp"
+      ]
     },
     {
       "id": "reunion",
@@ -377,7 +507,12 @@
       "passions": "Santé mentale ; patrimoine culturel réunionnais",
       "instagram": "laetitiaroguet_",
       "photo": "/candidates/2027/reunion.webp",
-      "photoFull": "/candidates/2027/reunion-full.webp"
+      "photoFull": "/candidates/2027/reunion-full.webp",
+      "gallery": [
+        "/candidates/2027/reunion-full.webp",
+        "/candidates/2027/reunion-gala-1.webp",
+        "/candidates/2027/reunion-gala-2.webp"
+      ]
     },
     {
       "id": "rhone-alpes",
@@ -391,7 +526,12 @@
       "passions": null,
       "instagram": "julia_grid.costantino",
       "photo": "/candidates/2027/rhone-alpes.webp",
-      "photoFull": "/candidates/2027/rhone-alpes-full.webp"
+      "photoFull": "/candidates/2027/rhone-alpes-full.webp",
+      "gallery": [
+        "/candidates/2027/rhone-alpes-full.webp",
+        "/candidates/2027/rhone-alpes-gala-1.webp",
+        "/candidates/2027/rhone-alpes-gala-2.webp"
+      ]
     },
     {
       "id": "roussillon",
@@ -405,7 +545,12 @@
       "passions": "Danse, plongée, randonnée, ski ; enfants en situation de handicap",
       "instagram": "juliettegauthier___",
       "photo": "/candidates/2027/roussillon.webp",
-      "photoFull": "/candidates/2027/roussillon-full.webp"
+      "photoFull": "/candidates/2027/roussillon-full.webp",
+      "gallery": [
+        "/candidates/2027/roussillon-full.webp",
+        "/candidates/2027/roussillon-gala-1.webp",
+        "/candidates/2027/roussillon-gala-2.webp"
+      ]
     },
     {
       "id": "saint-martin-et-saint-barthelemy",
@@ -419,7 +564,12 @@
       "passions": "Cause animale (projet de refuge SPA)",
       "instagram": "naila.parotte_officiel",
       "photo": "/candidates/2027/saint-martin-et-saint-barthelemy.webp",
-      "photoFull": "/candidates/2027/saint-martin-et-saint-barthelemy-full.webp"
+      "photoFull": "/candidates/2027/saint-martin-et-saint-barthelemy-full.webp",
+      "gallery": [
+        "/candidates/2027/saint-martin-et-saint-barthelemy-full.webp",
+        "/candidates/2027/saint-martin-et-saint-barthelemy-gala-1.webp",
+        "/candidates/2027/saint-martin-et-saint-barthelemy-gala-2.webp"
+      ]
     },
     {
       "id": "tahiti",
@@ -433,7 +583,12 @@
       "passions": "Endométriose ; culture polynésienne",
       "instagram": "leiadiard_off",
       "photo": "/candidates/2027/tahiti.webp",
-      "photoFull": "/candidates/2027/tahiti-full.webp"
+      "photoFull": "/candidates/2027/tahiti-full.webp",
+      "gallery": [
+        "/candidates/2027/tahiti-full.webp",
+        "/candidates/2027/tahiti-gala-1.webp",
+        "/candidates/2027/tahiti-gala-2.webp"
+      ]
     }
   ]
 }

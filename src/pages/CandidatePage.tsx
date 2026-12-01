@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { PhotoCarousel } from '../components/PhotoCarousel'
 import { Sash } from '../components/Sash'
 import { Toast } from '../components/Toast'
 import { sashVariant, statusLabel } from '../components/display'
@@ -85,9 +86,7 @@ export function CandidatePage() {
       </Link>
 
       <article className="fiche__sheet">
-        <div className="fiche__photo">
-          <img src={candidate.photoFull} alt={`${candidate.name}, ${label}, en pied`} width="700" height="1244" />
-        </div>
+        <PhotoCarousel photos={candidate.gallery} label={`${candidate.name}, ${label}`} />
 
         <div className="fiche__body">
           <header className="fiche__header">

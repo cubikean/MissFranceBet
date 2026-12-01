@@ -11,6 +11,8 @@ firebase.json / .firebaserc hosting (dist, SPA, cache), émulateurs, projet miss
 index.html                 lang="fr", noindex
 public/                    robots.txt, favicon.svg, icons/ (SVG + PNG générés), candidates/ (photos, ne pas toucher)
 scripts/generate-icons.mjs npm run icons
+scripts/prep_data.py      candidates.json + photos (portrait, en pied) d'une édition
+scripts/scrape_miss_france.py  photos supplémentaires (diaporama Gala) -> <id>-gala-<n>.webp + champ gallery
 src/
   main.tsx                 polices @fontsource + CSS globaux
   App.tsx                  routes (ne pas les renommer)
@@ -19,6 +21,7 @@ src/
   components/Sash.tsx      l'écharpe (élément signature)
   components/AppShell.tsx  barre d'onglets du bas (+ Admin si super admin), bulle « Party active » si plusieurs parties
   components/guards.tsx    RequireAuth, RequireProfile, RequireSuperAdmin
+  components/PhotoCarousel.tsx  carrousel de la fiche candidate (scroll-snap, flèches, points ; candidate.gallery)
   components/ConfirmDialog.tsx  fenêtre de confirmation partagée (<dialog> natif ; requirePhrase pour la double confirmation)
   components/ErrorBoundary.tsx  filet global (main.tsx) : « Oups, quelque chose a planté » + Recharger ; reloadOnce()
   components/UpdateToast.tsx    « Nouvelle version disponible » + « Mettre à jour » (monté dans App.tsx)

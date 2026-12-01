@@ -1,0 +1,110 @@
+.carousel {
+  position: relative;
+  background: var(--color-bg);
+}
+
+.carousel__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Toutes les photos au même gabarit, la tête en haut : on recadre par le haut. */
+.carousel__slide img {
+  display: block;
+  width: 100%;
+  height: min(52dvh, 28rem);
+  object-fit: cover;
+  object-position: top;
+  user-select: none;
+}
+
+.carousel__arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.85);
+  color: var(--color-echarpe);
+  box-shadow: 0 2px 8px rgb(29 43 120 / 0.18);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.carousel__arrow--prev {
+  left: var(--space-2);
+}
+
+.carousel__arrow--next {
+  right: var(--space-2);
+}
+
+.carousel__arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+/* Points : la zone tactile fait 44 px de haut, le point visible est dessiné par ::before. */
+.carousel__dots {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  transform: translateX(-50%);
+}
+
+.carousel__dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.carousel__dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.7);
+  box-shadow: 0 0 0 1px rgb(29 43 120 / 0.35);
+  transition:
+    width var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.carousel__dot[aria-current='true']::before {
+  width: 20px;
+  background: var(--color-satin);
+}
+
+.carousel__arrow:focus-visible,
+.carousel__dot:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__dot::before {
+    transition: none;
+  }
+}
