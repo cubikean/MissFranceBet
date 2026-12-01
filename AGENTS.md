@@ -68,6 +68,9 @@ Ne remets pas ces points en question sans l'accord du porteur du projet. Ajoute 
 | 2026-11-21 | Skill de design **UI UX Pro Max** installée dans `.claude/skills/ui-ux-pro-max/` (MIT, nextlevelbuilder) pour les agents qui font de l'interface | Demande du porteur |
 | 2026-11-21 | **Plus d'emojis** : photo de profil **facultative** (« Parcourir » ou « Prendre une photo » sur mobile) ; sans photo, l'initiale du pseudo. La photo est recadrée en carré de 256 px et compressée dans le navigateur, puis rangée en data URL dans `users/{uid}.photo` (100 000 caractères au plus) | Choix du porteur ; Storage exige le plan Blaze, cette solution reste à 0 € |
 | 2026-11-21 | Les profils ne sont **plus listables** : lecture par uid seulement (on connaît l'uid de ses partenaires de party), liste réservée au super admin | Avec des photos, un inconnu inscrit ne doit pas pouvoir parcourir tous les profils |
+| 2026-12-01 | **Carrousel de photos** sur la fiche candidate : champ `gallery` de `candidates.json` (photo en pied, puis 2 photos du diaporama Gala par candidate), rempli par `scripts/scrape_miss_france.py` | Choix du porteur ; photos toujours embarquées en statique |
+| 2026-12-01 | **Annonces** par un toast fermable en haut de l'écran (`AnnouncementToast`) : texte, identifiant et date de fin écrits dans le code ; il revient à chaque ouverture jusqu'à la date de fin, sauf si le joueur l'a fermé (retenu sur l'appareil) ; réservé aux joueurs connectés | Prévenir des nouveautés sans notifications ; choix du porteur |
+| 2026-12-01 | **Notifications push abandonnées** : sur Spark, il faudrait un service d'envoi externe (Cloudflare Worker, clés VAPID, compte de service). Le code écrit a été supprimé | Trop de mise en place pour le gain ; choix du porteur |
 
 ## 4. Règles du jeu (résumé ; le détail est dans SPEC.md)
 
@@ -122,7 +125,7 @@ On navigue avec une barre d'onglets en bas : Accueil, Parties, Candidates, Soir�
 | Fondations | Scaffold, Firebase, couche données `src/lib`, règles Firestore et tests, README, ARCHITECTURE.md | Terminé (modèle par party) |
 | Front joueur | Connexion, onboarding, parties (créer, rejoindre, choisir), accueil, candidates, fiche, soirée, profil, bandeau d'installation | Terminé, fusionné dans `dev` (21/11) |
 | Gestion | `/soiree/gestion` (admin de party : phases, résultats, membres, code) et `/admin` (super admin : toutes les parties) | Terminé, fusionné dans `dev` (21/11) |
-| QA | Revue indépendante, tentatives de triche, test mobile, vérification du parcours complet | À lancer |
+| QA | Revue indépendante, tentatives de triche, test mobile, vérification du parcours complet | Lot 1 (règles, `tests/rules/qa-triche.test.ts`) et lot 2 (fiabilité de l'app) faits et fusionnés dans `dev` ; parcours complet sur iPhone en PWA installée à confirmer |
 
 Règles de collaboration :
 - **La couche `src/lib` est le contrat** entre les agents. Les écrans ne parlent jamais à Firestore directement : ils passent par les hooks et fonctions de `src/lib`. S'il manque une fonction, on l'ajoute dans `src/lib` avec ses types, sans contourner le contrat.
@@ -137,30 +140,42 @@ Règles de collaboration :
 | J0 | Cadrage, données, design, spec | 21/11 ✅ |
 | J1 | Fondations : scaffold, Firebase, règles et tests | 21/11 ✅ |
 | J2 | Écrans joueur + gestion | 21/11 ✅ |
-| J3 | QA, corrections, mise en ligne sur Firebase (projet créé par le porteur) | 27/11 — en ligne ✅, QA à lancer |
-| J4 | Répétition générale : le porteur et 2–3 amis jouent une party de test complète (inscription → création de party → invitation → prono → fermeture → résultats) | 29/11 |
+| J3 | QA, corrections, mise en ligne sur Firebase (projet créé par le porteur) | 27/11 — en ligne ✅, QA lots 1 et 2 ✅ |
+| J4 | Répétition générale : le porteur et 2–3 amis jouent une party de test complète (inscription → création de party → invitation → prono → fermeture → résultats) | 29/11 — pas confirmée, à faire avant J5 |
 | J5 | Création de la party 2027 réelle et envoi du lien d'invitation aux amis | ≤ 05/12 |
 | J6 | Soirée : l'admin de la party (le porteur) saisit les résultats pendant l'émission | 12/12 |
-| Plus tard | Idées hors périmètre V1 (à ne pas faire sans accord) : co-admin, pronos sur le top 5, mode TV plein écran, notifications push | — |
+| Plus tard | Idées hors périmètre V1 (à ne pas faire sans accord) : co-admin, pronos sur le top 5, mode TV plein écran (les notifications push ont été écartées le 01/12) | — |
 
-## 9 bis. État du projet et reprise (mis à jour le 21/11/2026)
+## 9 bis. État du projet et reprise (mis à jour le 01/12/2026)
 
-**En ligne sur https://missfrancebet.web.app** (projet Firebase `missfrancebet`, plan Spark), `main` est au niveau de `dev` depuis le 21/11 et correspond à ce qui est en ligne. Pour la suite : travail sur `dev`, puis avance rapide de `main` (`git merge --ff-only dev`) avant chaque déploiement. Connexion Google opérationnelle (client OAuth configuré, voir README étape 3). Le porteur est super admin.
+**En ligne sur https://missfrancebet.web.app** (projet Firebase `missfrancebet`, plan Spark). `main` et `dev` sont au même niveau, poussés sur GitHub, et correspondent à ce qui est en ligne. Pour la suite : travail sur `dev`, puis avance rapide de `main` (`git merge --ff-only dev`) et déploiement depuis `main`. Connexion Google opérationnelle (client OAuth configuré, voir README étape 3). Le porteur est super admin.
 
-**Fait (sur `dev`) :**
-- Cadrage (`AGENTS.md`, `docs/SPEC.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`), données 2027 (31 candidates, photos), `scripts/prep_data.py`
-- Fondations : modèle par party dans `src/lib` (le contrat), `firestore.rules` + **83 tests sur l'émulateur**, contrôlés par mutation ; App Check prêt (inactif tant qu'aucune clé reCAPTCHA n'est fournie)
-- Tous les écrans joueur et de gestion, avec les composants partagés (`CandidateCard`, `ConfirmDialog`, `PartyJournal`, `ResultsEditor`, `InviteShare`, `Avatar`, `PhotoPicker`, `Toast`, `Confetti`, `InstallBanner`)
-- Retours du porteur après ses premiers tests : photo de profil facultative à la place des emojis (profils non listables), podium et fiche recadrés, popups centrées, bouton Instagram, carte du prono sur l'accueil avec l'écharpe en bandeau, bouton flottant de gestion, journal masqué s'il est vide
-- Sous Windows : JDK 21 requis pour l'émulateur, et vitest à lancer depuis un chemin `C:\` en majuscule (voir ARCHITECTURE.md)
+**Fait :**
+- Cadrage (`AGENTS.md`, `docs/SPEC.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`), données 2027 (31 candidates), `scripts/prep_data.py`
+- Fondations : modèle par party dans `src/lib` (le contrat), `firestore.rules` + **138 tests sur l'émulateur** (`firestore.test.ts` : 101, `qa-triche.test.ts` : 37), contrôlés par mutation
+- Tous les écrans joueur et de gestion, avec les composants partagés (`CandidateCard`, `ConfirmDialog`, `PartyJournal`, `ResultsEditor`, `InviteShare`, `Avatar`, `PhotoPicker`, `Toast`, `Confetti`, `InstallBanner`, `ErrorBoundary`, `UpdateToast`)
+- Retours du porteur : photo de profil facultative (profils non listables), podium et fiche recadrés, popups centrées, bouton Instagram, carte du prono sur l'accueil, bouton flottant de gestion, journal masqué s'il est vide, onglet Parties et bulle de party active, nouveau logo
+- QA lot 1 (failles des règles corrigées : pierre tombale, résultats, pseudos, preuves) et lot 2 (filet d'erreur, « Nouvelle version disponible », parties perdues, erreurs de prono)
+- 01/12 : carrousel de photos sur la fiche (`PhotoCarousel`, 3 photos par candidate), retour en haut de page à chaque nouvelle page (`ScrollToTop`, la position est rendue au retour arrière), annonce des nouvelles photos jusqu'au 8/12 (`AnnouncementToast`)
+
+**Incident du 01/12 : App Check.** App Check (reCAPTCHA Enterprise) était **appliqué** sur Firestore alors que l'échange de jeton échoue en production (`403 App attestation failed`). Toutes les lectures étaient refusées, et l'app l'affichait à tort comme « pseudo déjà pris » ou « tu n'es plus dans la party » (toasts à répétition). Le porteur a été invité à repasser Firestore en « Non appliqué » dans la console. Avant de le réappliquer :
+- vérifier la clé : clé reCAPTCHA **Enterprise**, type Site web, **à score**, domaines `missfrancebet.web.app` et `missfrancebet.firebaseapp.com`, la même dans App Check > Applications et dans `VITE_RECAPTCHA_SITE_KEY` (le `.env.local` la décrit encore comme une clé « v3 », à vérifier) ;
+- attendre que les métriques App Check montrent des requêtes vérifiées ;
+- recommandation : ne pas l'appliquer avant la soirée du 12/12 (une attestation qui casse bloquerait tout le monde pendant l'émission).
+
+**Limites connues, laissées en l'état par choix du porteur :** un refus d'accès Firestore (App Check, session) est présenté comme « pseudo déjà pris » (`claimUsername`) ou comme un retrait de la party (`useMyParties`). À corriger si le problème revient.
+
+**Déployer depuis le PC du porteur (Windows) :**
+- La connexion IPv6 de la box ne route pas toujours : Node (donc Firebase CLI) reste alors bloqué (`Failed to make request`, `credentials are no longer valid`) alors que le navigateur marche. Contournement : un petit script chargé avec `NODE_OPTIONS=--require <script>` qui force `dns.lookup` en IPv4 (`family: 4`) ; redémarrer la box règle souvent le problème.
+- Si Firebase CLI n'est plus connecté : `npx firebase login` (ou `--no-localhost` si le retour au navigateur échoue).
+- JDK 21 requis pour l'émulateur, et vitest à lancer depuis un chemin `C:\` en majuscule (voir ARCHITECTURE.md).
 
 **Reste à faire, dans l'ordre :**
-1. Déployer les derniers retours (carte de l'accueil, Instagram, message de révélation, bouton flottant, journal), puis continuer les retours du porteur
-2. Agent **QA** (section 8) : revue indépendante, tentatives de triche contre les règles, parcours complet sur mobile (iPhone en PWA installée compris)
-3. Activer **App Check** (README) ; envisager le découpage du bundle (1 Mo) avec `React.lazy`
-4. Répétition générale avec 2–3 amis (J4, 29/11)
-5. Avant d'envoyer le vrai lien (J5, ≤ 05/12) : amener `main` au niveau de `dev` et déployer depuis `main`
-6. Reconfirmer la date et l'heure de l'émission dans `src/data/editions/2027/edition.json` (21h10 provisoire)
+1. Vérifier que l'app remarche pour tous après le passage d'App Check en « Non appliqué » (parties, prono, pseudo)
+2. Répétition générale avec 2–3 amis (J4), parcours complet sur iPhone en PWA installée compris
+3. Créer la party 2027 réelle et envoyer le lien (J5, ≤ 05/12)
+4. Reconfirmer la date et l'heure de l'émission dans `src/data/editions/2027/edition.json` (21h10 provisoire)
+5. Après la soirée : sauvegarde JSON (super admin), puis réparer la clé reCAPTCHA et réappliquer App Check ; envisager le découpage du bundle (1 Mo) avec `React.lazy`
 
 ## 10. Préparer l'édition suivante (2028 et après), même sans le porteur
 
