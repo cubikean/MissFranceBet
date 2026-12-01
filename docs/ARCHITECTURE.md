@@ -21,6 +21,7 @@ src/
   components/Sash.tsx      l'écharpe (élément signature)
   components/AppShell.tsx  barre d'onglets du bas (+ Admin si super admin), bulle « Party active » si plusieurs parties
   components/guards.tsx    RequireAuth, RequireProfile, RequireSuperAdmin
+  components/ScrollToTop.tsx    remonte en haut à chaque nouvelle page (pas au retour arrière)
   components/PhotoCarousel.tsx  carrousel de la fiche candidate (scroll-snap, flèches, points ; candidate.gallery)
   components/ConfirmDialog.tsx  fenêtre de confirmation partagée (<dialog> natif ; requirePhrase pour la double confirmation)
   components/ErrorBoundary.tsx  filet global (main.tsx) : « Oups, quelque chose a planté » + Recharger ; reloadOnce()

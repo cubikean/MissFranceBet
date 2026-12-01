@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { AppShell } from './components/AppShell'
 import { RequireAuth, RequireSuperAdmin, RequireProfile } from './components/guards'
+import { ScrollToTop } from './components/ScrollToTop'
 import { UpdateToast } from './components/UpdateToast'
 import {
   AdminPage,
@@ -20,6 +21,7 @@ import {
 export function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/connexion" element={<LoginPage />} />
         <Route path="/bienvenue" element={<RequireAuth><WelcomePage /></RequireAuth>} />
