@@ -263,7 +263,7 @@ function PartyAdmin({
       <Card title="Résultats" id="resultats">
         {party.status === 'open' ? (
           <p className="muted">
-            Ferme d'abord les pronos : la saisie du top 15, du top 5 et du podium s'ouvre ensuite.
+            Ferme d'abord les pronos : la saisie du top 12, du top 5 et du podium s'ouvre ensuite.
           </p>
         ) : results.loading ? (
           <p className="muted" role="status">

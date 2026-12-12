@@ -794,8 +794,8 @@ describe('résultats', () => {
     await assertSucceeds(getDoc(sub(dbAs('alice'), 'results', 'live')))
   })
 
-  it('accepte une saisie complète comme celle de ResultsEditor : top 15, top 5, podium, puis effacements', async () => {
-    const top15 = ['cote-d-azur', 'saint-martin-et-saint-barthelemy', ...ids(13)]
+  it('accepte une saisie complète comme celle de ResultsEditor : top 12, top 5, podium, puis effacements', async () => {
+    const top15 = ['cote-d-azur', 'saint-martin-et-saint-barthelemy', ...ids(10)]
     const top5 = top15.slice(0, 5)
     await assertSucceeds(results('olga', { top15, updatedAt: serverTimestamp() }))
     await assertSucceeds(results('olga', { top5, updatedAt: serverTimestamp() }))
@@ -808,6 +808,19 @@ describe('résultats', () => {
       results('olga', { winner: null, firstRunnerUp: null, secondRunnerUp: null, updatedAt: serverTimestamp() }),
     )
     await assertSucceeds(results('olga', { top15: null, top5: null, updatedAt: serverTimestamp() }))
+  })
+
+  it('laisse une party verrouillée sur un ancien top 15 saisir le top 5 et le podium, sans réécrire un top 15', async () => {
+    const old15 = ids(15)
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore() as unknown as Firestore, 'parties', P, 'results', 'live'), { top15: old15 })
+    })
+    await assertSucceeds(results('olga', { top5: old15.slice(0, 5), updatedAt: serverTimestamp() }))
+    await assertSucceeds(results('olga', { winner: old15[0], updatedAt: serverTimestamp() }))
+    await assertFails(results('olga', { top15: ids(14), updatedAt: serverTimestamp() }))
+    await assertFails(results('olga', { top15: [...old15].reverse(), updatedAt: serverTimestamp() }))
+    await assertSucceeds(results('olga', { top15: ids(12), updatedAt: serverTimestamp() }))
+    await assertSucceeds(results('olga', { top15: null, top5: null, winner: null, updatedAt: serverTimestamp() }))
   })
 
   it('refuse les résultats saisis par un membre, l’admin d’une autre party ou un inconnu', async () => {
@@ -823,7 +836,7 @@ describe('résultats', () => {
   })
 
   it('refuse des listes trop longues, vides, avec doublons ou des ids mal formés', async () => {
-    await assertFails(results('olga', { top15: ids(16), updatedAt: serverTimestamp() }))
+    await assertFails(results('olga', { top15: ids(13), updatedAt: serverTimestamp() }))
     await assertFails(results('olga', { top5: ids(6), updatedAt: serverTimestamp() }))
     await assertFails(results('olga', { top15: [], updatedAt: serverTimestamp() }))
     await assertFails(results('olga', { top5: ['corse', 'corse'], updatedAt: serverTimestamp() }))

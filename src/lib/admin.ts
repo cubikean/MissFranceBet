@@ -164,7 +164,7 @@ export async function deleteParty(party: Party, typedPhrase: string): Promise<vo
 /**
  * Saisit tout ou partie des résultats de la party (fusion). Passe null pour effacer un champ.
  * Seulement en phase 'closed' (refusé par les règles avant la fermeture et une fois la soirée
- * terminée) ; top15 : 15 ids au plus, top5 : 5 au plus, ids de candidates distincts.
+ * terminée) ; top15 (le top 12) : 12 ids au plus, top5 : 5 au plus, ids de candidates distincts.
  */
 export async function setResults(partyId: string, patch: Partial<Omit<Results, 'updatedAt'>>): Promise<void> {
   await setDoc(

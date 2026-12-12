@@ -250,13 +250,13 @@ describe('FAILLES : résultats', () => {
   // Corrigé (importante, quota) : n'importe quel inscrit créait sa party et y écrivait un
   // results/live de près de 1 Mio (valeurs ni typées ni bornées). ~4 écritures par Mio : le 1 Gio
   // de stockage gratuit se remplissait en environ 4 000 écritures. validResults() : listes de
-  // 15 et 5 ids au plus, ids de 64 caractères au plus au format [a-z0-9-].
+  // 12 et 5 ids au plus, ids de 64 caractères au plus au format [a-z0-9-].
   it('FAILLE : refuse un document de résultats énorme', async () => {
     const carol = dbAs('carol')
     await assertSucceeds(createBatch(carol, 'carol', 'p3', 'CCCCCC'))
     // Fermée (journal à l'appui) : seule la validation du contenu peut bloquer.
     await assertSucceeds(setStatus(carol, 'carol', 'open', 'closed', 1, 'p3'))
-    const big = Array.from({ length: 15 }, (_, i) => `${'x'.repeat(60000)}${i}`)
+    const big = Array.from({ length: 12 }, (_, i) => `${'x'.repeat(60000)}${i}`)
     await assertFails(setDoc(sub(carol, 'results', 'live', 'p3'), { top15: big, updatedAt: serverTimestamp() }))
   })
 

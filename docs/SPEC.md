@@ -15,7 +15,7 @@ Première édition : **Miss France 2027**, diffusée le **samedi 12 décembre 20
 - Chaque joueur choisit **une** candidate, celle qu'il voit gagner. Le choix est **modifiable tant que l'admin de la party n'a pas fermé les pronos**. Chaque changement est enregistré dans un historique horodaté par le serveur, qu'on ne peut ni modifier ni supprimer.
 - **Avant la fermeture**, un joueur ne voit que son propre prono. Ceux des autres sont illisibles **pour tout le monde, admin de la party et super admin compris** (l'admin joue aussi). C'est garanti par les règles Firestore.
 - **Après la fermeture**, tous les pronos et tous les historiques de la party deviennent visibles de ses membres (révélation), et plus aucune écriture de prono n'est possible.
-- Pendant l'émission, **l'admin de la party** saisit le **top 15**, puis le **top 5**, puis le **podium** (gagnante, 1re dauphine, 2e dauphine). Chaque party a ses propres résultats. Chaque joueur voit si sa candidate est "en course" ou "éliminée".
+- Pendant l'émission, **l'admin de la party** saisit le **top 12**, puis le **top 5**, puis le **podium** (gagnante, 1re dauphine, 2e dauphine). Chaque party a ses propres résultats. Chaque joueur voit si sa candidate est "en course" ou "éliminée".
 - Trophées : 🥇 si ta candidate est élue, 🥈 si elle est 1re dauphine, 🥉 si elle est 2e dauphine. Sinon, rien. Les trophées sont conservés **sur toutes les parties de toutes les éditions** et affichés sur le profil.
 
 ## Phases d'une party (`status`)
@@ -51,7 +51,7 @@ En base, une party supprimée garde le statut `deleted` (pierre tombale, voir pl
 | `/candidates` | Grille des candidates de l'édition, ma candidate (dans la party active) mise en avant, statut en course ou éliminée une fois les pronos fermés |
 | `/candidates/:id` | Fiche (photo en pied, âge, taille, origine, profession, passions, Instagram) et bouton "Choisir Miss <Région>" (désactivé si fermé ou sans party) |
 | `/soiree` | Party active. Avant la fermeture : le nombre de joueurs ayant pronostiqué (sans dire qui a choisi quoi) et le code d'invitation à partager. Après : le prono de chaque joueur sous forme d'écharpe, le statut en direct, le nombre de changements d'avis et l'historique dépliable ; puis le podium et les trophées. Le journal des phases. Bouton « Gérer la party » si j'en suis l'admin |
-| `/soiree/gestion` | Admin de la party active (ou super admin) : renommer, changer de phase (fermer, rouvrir, terminer), saisir top 15 / top 5 / podium, retirer un membre, **transmettre le rôle d'admin**, code d'invitation à partager et **changer le code**, **supprimer la party** (double confirmation, phrase à recopier) |
+| `/soiree/gestion` | Admin de la party active (ou super admin) : renommer, changer de phase (fermer, rouvrir, terminer), saisir top 12 / top 5 / podium, retirer un membre, **transmettre le rôle d'admin**, code d'invitation à partager et **changer le code**, **supprimer la party** (double confirmation, phrase à recopier) |
 | `/profil` | Pseudo et photo (modifiables, photo retirable), mes trophées de toutes les parties et éditions, déconnexion |
 | `/admin` | Super admin uniquement : liste de toutes les parties (édition, nom, admin, nombre de membres, phase), accès à la gestion de n'importe laquelle, bouton **« Télécharger une sauvegarde »** |
 | — | Bandeau "Installer l'app" : un tuto en 3 étapes sur iOS Safari (Partager → Sur l'écran d'accueil), le prompt natif sur Android |
@@ -70,7 +70,7 @@ parties/{p}/joinProofs/{uid}                   code  (preuve écrite avec l'adh�
 parties/{p}/events/{n}                         type ('status' | 'owner'), from, to, by, at (== request.time)  (journal immuable, n = eventCount)
 parties/{p}/picks/{uid}                        candidateId, changeCount, updatedAt (== request.time)
 parties/{p}/pickHistory/{uid}_{changeCount}    uid, candidateId, changeCount, at (== request.time)
-parties/{p}/results/live                       top15: id[] (≤ 15) | null, top5: id[] (≤ 5) | null, winner, firstRunnerUp, secondRunnerUp (id | null), updatedAt (== request.time)  (écrit seulement en phase closed)
+parties/{p}/results/live                       top15: id[] (≤ 12, le top 12 ; nom historique) | null, top5: id[] (≤ 5) | null, winner, firstRunnerUp, secondRunnerUp (id | null), updatedAt (== request.time)  (écrit seulement en phase closed)
 ```
 - **Créer une party** = un batch : `parties/{p}` + `partyCodes/{code}` + `members/{créateur}`. Si le code existe déjà, l'écriture est refusée et l'app en tire un autre.
 - **Rejoindre** = lire `partyCodes/{code}`, puis un batch `joinProofs/{moi}` + `members/{moi}` ; les règles comparent la preuve au code de la party.
@@ -81,8 +81,8 @@ parties/{p}/results/live                       top15: id[] (≤ 15) | null, top5
 - Les candidates étant embarquées, les règles ne vérifient que le format de `candidateId` ; l'app vérifie qu'elle existe. Un id inventé ne ferait gagner aucun trophée.
 - Statut d'une candidate, calculé côté client :
   - `open` : neutre ;
-  - après la fermeture, avant le top 15 : en course ;
-  - top 15 saisi : éliminée si absente du top 15 ;
+  - après la fermeture, avant le top 12 : en course ;
+  - top 12 saisi : éliminée si absente du top 12 ;
   - top 5 saisi : éliminée si absente du top 5 ;
   - podium saisi : 1re, 2e ou 3e place, les autres éliminées.
 - Les trophées sont calculés côté client à partir de `picks` et `results`, sur toutes les parties `finished` dont l'utilisateur est membre (requête collection group sur `members.uid`).

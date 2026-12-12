@@ -55,7 +55,7 @@ export function clearDraft(storage: DraftStorage | null, key: string): void {
   }
 }
 
-/** Brouillon d'une étape top 15 / top 5 : des ids connus, sans doublon, au plus `size`. */
+/** Brouillon d'une étape top 12 / top 5 : des ids connus, sans doublon, au plus `size`. */
 export function subsetDraft(value: unknown, allowed: ReadonlySet<string>, size: number): string[] | null {
   if (!Array.isArray(value)) return null
   const ids = [...new Set(value.filter((id): id is string => typeof id === 'string' && allowed.has(id)))]

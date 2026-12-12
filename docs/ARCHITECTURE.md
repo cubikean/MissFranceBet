@@ -93,7 +93,7 @@ Résultats et logique de jeu (`results.ts`, `game.ts`, `trophies.ts`)
 - `trophyFor(pick, results): 'gold' | 'silver' | 'bronze' | null`
 - `isShowLive(showAt, now): boolean` — badge « En direct » : de `LIVE_LEAD_MS` (1 h) avant l'émission à `SHOW_DURATION_MS` (4 h) après
 - `useMyTrophies(): Live<{ party; edition; candidateId; trophy }[]>` (parties finished ; une party supprimée ou devenue illisible disparaît sans erreur)
-- Composant `<ResultsEditor partyId editionId results readOnly? onPodiumSaved? />` : saisie top 15 / top 5 / podium en phase `closed` ; `readOnly` (phase `finished`) affiche les résultats sans saisie
+- Composant `<ResultsEditor partyId editionId results readOnly? onPodiumSaved? />` : saisie top 12 / top 5 / podium en phase `closed` ; `readOnly` (phase `finished`) affiche les résultats sans saisie
 
 Administration (`admin.ts`) — admin de la party ou super admin, sauf mention
 - `useIsSuperAdmin(): Live<boolean>`
@@ -128,7 +128,7 @@ Chaque point est couvert par `tests/rules/firestore.test.ts` (101 tests) et `tes
 - Historique : création seule, id `{uid}_{changeCount}`, cohérent avec le prono du même batch. Ni update ni delete.
 - Lecture des pronos : son prono et son historique toujours ; ceux des autres seulement après la fermeture (`closed` ou `finished`), par les membres et le super admin. **Avant, personne** (ni l'admin de la party, ni le super admin).
 - members : `hasPicked` à la création = existence de mon prono (vrai si je reviens après avoir quitté) ; seule mise à jour : `hasPicked → true` dans un batch de prono, party ouverte. Quitter : soi-même, sauf l'admin. Retrait : admin de la party ou super admin, jamais l'admin. « L'admin » s'entend avant et après le batch : impossible de transmettre le rôle et de retirer (ou faire partir) le nouvel ou l'ancien admin dans la même écriture.
-- Résultats : écriture admin de la party ou super admin, document `live` seulement, **phase `closed` seulement** ; `validResults()` : champs connus, `top15` null ou 1 à 15 ids distincts, `top5` null ou 1 à 5, podium null ou un id, ids au format `^[a-z0-9-]{1,64}$`, `updatedAt == request.time`. Lecture membres et super admin.
+- Résultats : écriture admin de la party ou super admin, document `live` seulement, **phase `closed` seulement** ; `validResults()` : champs connus, `top15` (le top 12) null ou 1 à 12 ids distincts, `top5` null ou 1 à 5, podium null ou un id, ids au format `^[a-z0-9-]{1,64}$`, `updatedAt == request.time`. Lecture membres et super admin.
 - `admins` : jamais écrit par le client, lecture de son propre doc.
 - Pseudos : `usernames/{lower}` lisible seulement s'il est libre ou à soi (pas d'uid à tirer d'un pseudo) ; créé seulement si `users/{uid}.displayNameLower` correspond après écriture ; jamais mis à jour ; libéré uniquement par son propriétaire en changeant de pseudo. `validName` refuse « / » et les caractères `\p{Cc}` et `\p{Cf}` (contrôle, invisibles). `users` modifiable par son propriétaire seulement.
 

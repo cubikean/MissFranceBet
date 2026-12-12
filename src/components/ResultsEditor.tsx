@@ -1,8 +1,9 @@
-// Saisie des résultats pendant l'émission (admin de la party) : top 15, puis top 5, puis podium.
+// Saisie des résultats pendant l'émission (admin de la party) : top 12, puis top 5, puis podium.
 // Chaque étape est un brouillon local, enregistré d'un coup quand il est complet : les joueurs ne
-// voient jamais un top 15 à moitié saisi (qui éliminerait à tort les candidates pas encore cochées).
+// voient jamais un top 12 à moitié saisi (qui éliminerait à tort les candidates pas encore cochées).
+// L'étape et le champ Firestore gardent leur nom historique `top15`.
 import { useEffect, useState } from 'react'
-import { errorMessage, listCandidates, missLabel, setResults, type Candidate, type Results } from '../lib'
+import { errorMessage, FIRST_ROUND_SIZE, listCandidates, missLabel, setResults, type Candidate, type Results } from '../lib'
 import { ConfirmDialog } from './ConfirmDialog'
 import {
   clearDraft,
@@ -24,7 +25,7 @@ const PODIUM_SLOTS = [
   { key: 'secondRunnerUp', label: '2e dauphine' },
 ] as const
 
-const STEP_LABEL: Record<Step, string> = { top15: 'Top 15', top5: 'Top 5', podium: 'Podium' }
+const STEP_LABEL: Record<Step, string> = { top15: `Top ${FIRST_ROUND_SIZE}`, top5: 'Top 5', podium: 'Podium' }
 
 function firstStep(r: Results): Step {
   if (!r.top15) return 'top15'
@@ -55,7 +56,7 @@ export function ResultsEditor({ readOnly, ...props }: ResultsEditorProps) {
   return readOnly ? <ResultsSummary editionId={props.editionId} results={props.results} /> : <Editor {...props} />
 }
 
-/** Résultats enregistrés, en lecture seule : podium, top 5, top 15. */
+/** Résultats enregistrés, en lecture seule : podium, top 5, top 12. */
 function ResultsSummary({ editionId, results }: { editionId: string; results: Results }) {
   const byId = new Map(listCandidates(editionId).map((c) => [c.id, c]))
   const region = (id: string) => byId.get(id)?.region ?? id
@@ -141,13 +142,13 @@ function Editor({ partyId, editionId, results, onPodiumSaved }: Omit<ResultsEdit
         <SubsetStep
           key={version}
           {...draft('top15')}
-          label="top 15"
-          size={15}
+          label={`top ${FIRST_ROUND_SIZE}`}
+          size={FIRST_ROUND_SIZE}
           pool={candidates}
           saved={results.top15}
           onSave={(ids) => {
             const patch: Patch = { top15: ids }
-            // Ce qui suit doit rester inclus dans le nouveau top 15.
+            // Ce qui suit doit rester inclus dans le nouveau top 12.
             if (results.top5 && !results.top5.every((id) => ids.includes(id))) Object.assign(patch, { top5: null }, NO_PODIUM)
             else if (podiumOf(results).some((id) => id && !ids.includes(id))) Object.assign(patch, NO_PODIUM)
             return save(patch, 'top5')

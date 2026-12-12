@@ -1,12 +1,24 @@
 import { describe, expect, it } from 'vitest'
-import { candidateStatus, EMPTY_RESULTS, isShowLive, trophyFor } from './game'
+import candidates2027 from '../data/editions/2027/candidates.json'
+import { ANNOUNCED_FIRST_ROUND, candidateStatus, EMPTY_RESULTS, firstRound, FIRST_ROUND_SIZE, isShowLive, trophyFor } from './game'
 import type { Results } from './types'
 
 const open = { status: 'open' as const }
 const closed = { status: 'closed' as const }
 const finished = { status: 'finished' as const }
 
-const top15 = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o']
+describe('firstRound', () => {
+  it('garde un top 12 tel quel et remplace un ancien top 15 par le top 12 annoncé', () => {
+    expect(firstRound(null)).toBeNull()
+    expect(firstRound(top15)).toEqual(top15)
+    expect(firstRound([...top15, 'm', 'n', 'o'])).toEqual([...ANNOUNCED_FIRST_ROUND])
+    expect(ANNOUNCED_FIRST_ROUND).toHaveLength(FIRST_ROUND_SIZE)
+    const known = new Set(candidates2027.candidates.map((c) => c.id))
+    expect(ANNOUNCED_FIRST_ROUND.filter((id) => !known.has(id))).toEqual([])
+  })
+})
+
+const top15 = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l']
 const withTop15: Results = { ...EMPTY_RESULTS, top15 }
 const withTop5: Results = { ...withTop15, top5: ['a', 'b', 'c', 'd', 'e'] }
 const withPodium: Results = { ...withTop5, winner: 'c', firstRunnerUp: 'a', secondRunnerUp: 'e' }
@@ -17,13 +29,13 @@ describe('candidateStatus', () => {
     expect(candidateStatus('a', null, null)).toBe('neutral')
   })
 
-  it('met tout le monde en course après la fermeture, avant le top 15', () => {
+  it('met tout le monde en course après la fermeture, avant le top 12', () => {
     expect(candidateStatus('z', closed, null)).toBe('inRace')
     expect(candidateStatus('z', closed, EMPTY_RESULTS)).toBe('inRace')
     expect(candidateStatus('z', closed, { ...EMPTY_RESULTS, top15: [] })).toBe('inRace')
   })
 
-  it('élimine les absentes du top 15', () => {
+  it('élimine les absentes du top 12', () => {
     expect(candidateStatus('a', closed, withTop15)).toBe('inRace')
     expect(candidateStatus('z', closed, withTop15)).toBe('eliminated')
   })

@@ -61,7 +61,7 @@ const STEPS: { title: string; text: string }[] = [
   },
   {
     title: 'Vis la soirée en direct',
-    text: "Top 15, top 5, podium : tu vois si ta Miss est encore en course. 🥇 si elle est élue, 🥈 1re dauphine, 🥉 2e dauphine. Tes trophées restent sur ton profil.",
+    text: "Top 12, top 5, podium : tu vois si ta Miss est encore en course. 🥇 si elle est élue, 🥈 1re dauphine, 🥉 2e dauphine. Tes trophées restent sur ton profil.",
   },
 ]
 

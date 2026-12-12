@@ -37,7 +37,7 @@ Ne remets pas ces points en question sans l'accord du porteur du projet. Ajoute 
 | 2026-11-21 | Le prono est **modifiable jusqu'à la fermeture** ; chaque changement est historisé (horodatage serveur, aucune modification ni suppression possible) | Anti-triche |
 | 2026-11-21 | **Bouton "Fermer les pronos"** manuel dans le back-office | La fermeture se fait au moment choisi par l'admin (de la party) |
 | 2026-11-21 | Les pronos des autres sont **cachés jusqu'à la fermeture**, puis révélés | Évite que tout le monde copie le favori |
-| 2026-11-21 | Statut **"en course / éliminée"** pendant l'émission (top 15, top 5, podium) | Faire vivre l'app pendant la soirée |
+| 2026-11-21 | Statut **"en course / éliminée"** pendant l'émission (top 12, top 5, podium) | Faire vivre l'app pendant la soirée |
 | 2026-11-21 | Résultats **saisis à la main** par l'admin de la party (pas de scraping ni d'API) | Aucune API officielle n'existe ; la télé en direct est plus rapide et plus fiable que n'importe quelle source web |
 | 2026-11-21 | Pas de co-admin pour l'instant | Choix du porteur (une party = un admin, son créateur) |
 | 2026-11-21 | **Comptes réels** : Google OAuth + email/mot de passe (avec "mot de passe oublié") | L'historique doit survivre à un navigateur vidé ou à un changement de téléphone |
@@ -70,6 +70,7 @@ Ne remets pas ces points en question sans l'accord du porteur du projet. Ajoute 
 | 2026-11-21 | Les profils ne sont **plus listables** : lecture par uid seulement (on connaît l'uid de ses partenaires de party), liste réservée au super admin | Avec des photos, un inconnu inscrit ne doit pas pouvoir parcourir tous les profils |
 | 2026-12-01 | **Carrousel de photos** sur la fiche candidate : champ `gallery` de `candidates.json` (photo en pied, puis 2 photos du diaporama Gala par candidate), rempli par `scripts/scrape_miss_france.py` | Choix du porteur ; photos toujours embarquées en statique |
 | 2026-12-01 | **Annonces** par un toast fermable en haut de l'écran (`AnnouncementToast`) : texte, identifiant et date de fin écrits dans le code ; il revient à chaque ouverture jusqu'à la date de fin, sauf si le joueur l'a fermé (retenu sur l'appareil) ; réservé aux joueurs connectés | Prévenir des nouveautés sans notifications ; choix du porteur |
+| 2026-12-12 | **Premier tour : top 12** au lieu du top 15 (nouveau format de l'émission). Le champ Firestore garde son nom `top15` ; la taille est la constante `FIRST_ROUND_SIZE` de `src/lib/game.ts` et la borne de `validResults()` dans `firestore.rules`. Les parties déjà verrouillées sur 15 affichent à la lecture le top 12 annoncé (`ANNOUNCED_FIRST_ROUND`, `firstRound()`), et les règles les laissent saisir top 5 et podium tant que ce top 15 n'est pas réécrit. Sauvegarde avant déploiement : tag Git `sauvegarde-avant-top12` | Changement de format le soir même ; choix du porteur |
 | 2026-12-01 | **Notifications push abandonnées** : sur Spark, il faudrait un service d'envoi externe (Cloudflare Worker, clés VAPID, compte de service). Le code écrit a été supprimé | Trop de mise en place pour le gain ; choix du porteur |
 
 ## 4. Règles du jeu (résumé ; le détail est dans SPEC.md)
@@ -78,7 +79,7 @@ Ne remets pas ces points en question sans l'accord du porteur du projet. Ajoute 
 2. Je **crée une party** pour l'édition en cours (j'en deviens l'admin, l'app me donne un code) **ou j'en rejoins une** avec le code ou le lien `/rejoindre/<code>` qu'un ami m'a envoyé.
 3. Je parcours les candidates et j'en **choisis une** pour ma party. Je peux changer d'avis autant que je veux tant que les pronos sont ouverts. Chaque changement est horodaté par le serveur.
 4. L'admin de la party ferme les pronos. Plus aucun changement n'est possible et **tous les pronos de la party sont révélés**, avec l'historique des changements d'avis.
-5. Pendant l'émission, l'admin de la party saisit le top 15, puis le top 5, puis le podium. Chacun voit en direct si sa candidate est encore en course.
+5. Pendant l'émission, l'admin de la party saisit le top 12, puis le top 5, puis le podium. Chacun voit en direct si sa candidate est encore en course.
 6. À la fin, chacun reçoit 🥇, 🥈, 🥉 ou rien, selon la place de sa candidate. Les trophées restent sur le profil d'année en année.
 
 **Phases d'une party** : `open` → `closed` → `finished`. Seuls l'admin de la party et le super admin les changent. Le retour en arrière est permis, et chaque changement de phase est journalisé, visible de tous les membres.

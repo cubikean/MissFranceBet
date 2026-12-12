@@ -143,9 +143,13 @@ service cloud.firestore {
     }
 
     // results/live après écriture (fusion comprise) : champs connus, typés et bornés.
+    // top15 garde son nom historique mais contient le top 12 (12 ids au plus).
     function validResults(d) {
       return d.keys().hasOnly(['top15', 'top5', 'winner', 'firstRunnerUp', 'secondRunnerUp', 'updatedAt'])
-        && optionalCandidateList(d.get('top15', null), 15)
+        && (optionalCandidateList(d.get('top15', null), 12)
+          // Party verrouillée sur l'ancien top 15 : on peut encore saisir le top 5 et le podium
+          // sans toucher ce top 15 (l'app le remplace par le top 12 annoncé à la lecture).
+          || (resource != null && d.get('top15', null) == resource.data.get('top15', null)))
         && optionalCandidateList(d.get('top5', null), 5)
         && optionalCandidateId(d.get('winner', null))
         && optionalCandidateId(d.get('firstRunnerUp', null))

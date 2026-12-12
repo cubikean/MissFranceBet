@@ -3,7 +3,7 @@
   gap: var(--space-4);
 }
 
-/* Étapes : top 15, top 5, podium */
+/* Étapes : top 12, top 5, podium */
 .results__steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

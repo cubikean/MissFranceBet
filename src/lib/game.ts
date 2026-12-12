@@ -1,6 +1,38 @@
 // Fonctions pures de la logique de jeu (testées dans game.test.ts, sans Firebase).
 import type { CandidateStatus, Party, Pick, Results, Trophy } from './types'
 
+/**
+ * Nombre de candidates retenues au premier tour (top 12 depuis 2027, top 15 avant).
+ * Le champ Firestore garde son nom historique `top15` ; la limite est aussi dans firestore.rules.
+ */
+export const FIRST_ROUND_SIZE = 12
+
+/**
+ * Top 12 annoncé en direct le 12/12/2026 (Miss France 2027). Le format est passé de 15 à 12 le
+ * soir même : des parties avaient déjà enregistré 15 candidates. Leur liste est remplacée par
+ * celle-ci à la lecture (voir firstRound), sans réécrire Firestore.
+ */
+export const ANNOUNCED_FIRST_ROUND: readonly string[] = [
+  'bretagne',
+  'provence',
+  'roussillon',
+  'normandie',
+  'nord-pas-de-calais',
+  'guyane',
+  'ile-de-france',
+  'franche-comte',
+  'saint-martin-et-saint-barthelemy',
+  'auvergne',
+  'cote-d-azur',
+  'rhone-alpes',
+]
+
+/** Top 12 tel qu'il doit s'afficher : un ancien top 15 (trop long) devient le top 12 annoncé. */
+export function firstRound(saved: string[] | null): string[] | null {
+  if (!saved || saved.length <= FIRST_ROUND_SIZE) return saved
+  return [...ANNOUNCED_FIRST_ROUND]
+}
+
 export const EMPTY_RESULTS: Results = {
   top15: null,
   top5: null,
@@ -17,7 +49,7 @@ export function hasPodium(results: Results | null): boolean {
 
 /**
  * Statut d'une candidate pour l'affichage (voir SPEC.md) :
- * open → neutral ; fermé → inRace, puis éliminée selon top 15 / top 5 / podium.
+ * open → neutral ; fermé → inRace, puis éliminée selon top 12 (champ top15) / top 5 / podium.
  */
 export function candidateStatus(
   candidateId: string,
